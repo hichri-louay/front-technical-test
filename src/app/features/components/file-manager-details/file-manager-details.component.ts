@@ -79,7 +79,7 @@ export class FileManagerDetailsComponent {
 		];
 	}
 
-	public download() {
+	public download(): void {
 		this._fileManagerService.downloadFiles(this.item.id).subscribe({
 			next: blob => {
 				const url = window.URL.createObjectURL(blob);
@@ -116,24 +116,37 @@ export class FileManagerDetailsComponent {
 		this._fileManagerService
 			.renameItem(this.newItemName, this.item.id)
 			.subscribe({
-				next: () =>
+				next: (updatedItem: Item) => {
+					this._fileManagerService.items.update(items =>
+						items.map(item => (item.id === updatedItem.id ? updatedItem : item))
+					);
+					this.cancelRename();
 					this._notificationService.success(
 						`${itemType} ${this.item.name} has been renamed to "${this.newItemName}" successfully !`
-					),
-				error: () =>
+					);
+				},
+
+				error: () => {
+					this.cancelRename();
 					this._notificationService.error(
 						'Something went wrong. Please try again later !'
-					),
+					);
+				},
 			});
 	}
 
 	public deleteItem(): void {
 		const itemType = this.item.folder ? 'Folder' : 'File';
 		this._fileManagerService.deleteItem(this.item.id).subscribe({
-			next: () =>
+			next: () => {
+				this._fileManagerService.items.update(items =>
+					items.filter(item => item.id !== this.item.id)
+				);
 				this._notificationService.success(
 					`${itemType} ${this.item.name} has been deleted successfully.`
-				),
+				);
+			},
+
 			error: (err: string) => this._notificationService.error(err),
 		});
 	}

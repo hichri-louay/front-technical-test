@@ -5,7 +5,7 @@
 		</button>
 	</div>
 	<ul class="file-list">
-		@for(item of items$ | async ; track $index) {
+		@for(item of items() ; track $index) {
 		<ic-file-manager-details
 			draggable="true"
 			(dragstart)="onDragStart($event, item)"

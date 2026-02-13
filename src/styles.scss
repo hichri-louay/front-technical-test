@@ -1,11 +1,3 @@
-html,
-body {
-	height: 100%;
-}
-body {
-	margin: 0;
-	font-family: Roboto, 'Helvetica Neue', sans-serif;
-}
 .snackbar-success {
 	background: #2e7d32;
 	color: white;
@@ -14,4 +6,15 @@ body {
 .snackbar-error {
 	background: white;
 	color: #d32f2f;
+}
+
+html,
+ic-file-manager-list {
+	min-height: 50vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	background-color: #f5f7fa;
 }

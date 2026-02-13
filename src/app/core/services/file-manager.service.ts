@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Item } from '@models/item.model';
 import { catchError, map, Observable, throwError } from 'rxjs';
 
@@ -8,6 +8,8 @@ import { catchError, map, Observable, throwError } from 'rxjs';
 })
 export class FileManagerService {
 	private _httpClient = inject(HttpClient);
+
+	public items = signal<Item[]>([]);
 
 	private _baseURL = 'http://localhost:3001/api';
 
@@ -19,17 +21,18 @@ export class FileManagerService {
 			.pipe(map(res => res.items));
 	}
 
-	public createNewFolder(name: string, parentId?: string) {
+	public createNewFolder(name: string, parentId?: string): Observable<Item> {
 		const body = {
 			name,
 			folder: true,
 			...(parentId && { parentId }),
 		};
 		return this._httpClient
-			.post(`${this._baseURL}/items`, body, {
+			.post<{ item: Item }>(`${this._baseURL}/items`, body, {
 				observe: 'body',
 			})
 			.pipe(
+				map(res => res.item),
 				catchError((err: HttpErrorResponse) => {
 					const errorMessage =
 						err?.error?.errors[0]?.message ||

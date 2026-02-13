@@ -4,6 +4,7 @@ import { routeParams } from 'src/app/core/utils/route.function';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NotificationService } from '@services/notification.service';
+import { Item } from '@models/item.model';
 
 @Component({
 	selector: 'ic-file-upload-dropzone',
@@ -17,9 +18,7 @@ export class FileUploadDropzoneComponent {
 
 	private _parentId = routeParams('parentId');
 
-	public selectedFiles: File[] = [];
-
-	public onFileSelected(event: Event) {
+	public onFileSelected(event: Event): void {
 		const input = event.target as HTMLInputElement;
 
 		if (!input?.files?.length) {
@@ -27,24 +26,36 @@ export class FileUploadDropzoneComponent {
 		}
 
 		const files = Array.from(input.files);
-		this.selectedFiles = files;
 
-		const upload$ = this._fileManagerService.uploadFiles(files, this._parentId);
+		this._uploadFilesProcess(files);
+	}
 
-		upload$.subscribe({
-			next: () => {
+	public onDrop(event: DragEvent): void {
+		event.preventDefault();
+		event.stopPropagation();
+
+		if (!event.dataTransfer?.files?.length) return;
+
+		const files: FileList = event.dataTransfer.files;
+		const fileArray = Array.from(files);
+
+		this._uploadFilesProcess(fileArray);
+	}
+
+	public onDragOver(event: DragEvent): void {
+		event.preventDefault();
+		event.stopPropagation();
+	}
+
+	private _uploadFilesProcess(files: File[]): void {
+		this._fileManagerService.uploadFiles(files, this._parentId).subscribe({
+			next: (newItems: Item[]) => {
+				this._fileManagerService.items.update(items => [...items, ...newItems]);
 				this._notificationService.success('Files uploaded successfully !');
 			},
 			error: (err: string) => {
 				this._notificationService.error(err);
 			},
 		});
-	}
-
-	public onDrop(event: DragEvent): void {}
-
-	public onDragOver(event: DragEvent): void {
-		event.preventDefault();
-		event.stopPropagation();
 	}
 }

@@ -1,6 +1,7 @@
 import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { Item } from '@models/item.model';
 import { FileManagerService } from '@services/file-manager.service';
 import { NotificationService } from '@services/notification.service';
 import { routeParams } from 'src/app/core/utils/route.function';
@@ -31,11 +32,12 @@ export class CreateFolderModalComponent {
 		this.createNewFolderModal.nativeElement.close();
 	}
 
-	public createFolder() {
+	public createFolder(): void {
 		this._fileManagerService
 			.createNewFolder(this.folderName, this._parentId)
 			.subscribe({
-				next: () => {
+				next: (item: Item) => {
+					this._fileManagerService.items.update(items => [...items, item]);
 					this._notificationService.success(
 						`Folder ${this.folderName} has been created successfully !`
 					);

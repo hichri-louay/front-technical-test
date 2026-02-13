@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import {
 	Component,
+	computed,
 	ElementRef,
 	inject,
 	OnInit,
@@ -14,12 +15,12 @@ import { ActivatedRoute } from '@angular/router';
 import { CreateFolderModalComponent } from '../create-folder-modal/create-folder-modal.component';
 import { FileManagerService } from '@services/file-manager.service';
 import { NotificationService } from '@services/notification.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'ic-file-manager-list',
 	imports: [
 		MatIconModule,
-		AsyncPipe,
 		FileManagerDetailsComponent,
 		CreateFolderModalComponent,
 	],
@@ -34,7 +35,7 @@ export class FileManagerListComponent implements OnInit {
 	@ViewChild(CreateFolderModalComponent)
 	createFolderModal!: CreateFolderModalComponent;
 
-	public items$!: Observable<Item[]>;
+	public items = computed(() => this._fileManagerService.items());
 
 	public draggedItem: Item | null = null;
 
@@ -43,25 +44,25 @@ export class FileManagerListComponent implements OnInit {
 	}
 
 	private _setItems(): void {
-		this.items$ = this._activatedRoute.data.pipe(
-			map(data => data['fileExplorer'])
-		);
+		this._activatedRoute.data
+			.pipe(map(data => data['fileExplorer']))
+			.subscribe(items => this._fileManagerService.items.set(items));
 	}
 
 	public openCreateNewFolderModal(): void {
 		this.createFolderModal.open();
 	}
 
-	public onDragStart(event: DragEvent, item: Item) {
+	public onDragStart(event: DragEvent, item: Item): void {
 		this.draggedItem = item;
 		event.dataTransfer?.setData('text/plain', item.id);
 	}
 
-	public onDragOver(event: DragEvent) {
+	public onDragOver(event: DragEvent): void {
 		event.preventDefault();
 	}
 
-	public onDrop(event: DragEvent, targetItem: Item) {
+	public onDrop(event: DragEvent, targetItem: Item): void {
 		event.preventDefault();
 		if (!targetItem.folder) return;
 		if (!this.draggedItem) return;
@@ -69,11 +70,14 @@ export class FileManagerListComponent implements OnInit {
 		this.draggedItem = null;
 	}
 
-	private _moveItemProcess(itemId: string, targetItemId: string) {
+	private _moveItemProcess(itemId: string, targetItemId: string): void {
 		this._fileManagerService.moveItem(itemId, targetItemId).subscribe({
-			next: (item: Item) => {
-				const itemType = item?.folder ? 'Folder' : 'File';
-				const itemName = item?.name || 'Item';
+			next: (updatedItem: Item) => {
+				const itemType = updatedItem?.folder ? 'Folder' : 'File';
+				const itemName = updatedItem?.name || 'Item';
+				this._fileManagerService.items.update(items =>
+					items.filter(item => item.id !== updatedItem.id)
+				);
 				this._notificationService.success(
 					`${itemType} ${itemName} has been moved successfully !`
 				);
