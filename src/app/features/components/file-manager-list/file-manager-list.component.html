@@ -1,0 +1,19 @@
+<div class="file-container">
+	<div class="create-folder-container">
+		<button (click)="openCreateNewFolderModal()" class="action-btn">
+			<mat-icon>add</mat-icon>
+		</button>
+	</div>
+	<ul class="file-list">
+		@for(item of items$ | async ; track $index) {
+		<ic-file-manager-details
+			draggable="true"
+			(dragstart)="onDragStart($event, item)"
+			(dragover)="onDragOver($event)"
+			(drop)="onDrop($event, item)"
+			[item]="item" />
+		}
+	</ul>
+</div>
+
+<ic-create-folder-modal />

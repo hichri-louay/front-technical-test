@@ -1,0 +1,32 @@
+<li class="file-item" [attr.data-id]="item.id">
+	<!-- LEFT SIDE -->
+	<div class="file-info">
+		<mat-icon class="file-icon" [ngClass]="iconClass"> {{ icon }} </mat-icon>
+
+		@if (isRenaming) {
+		<input
+			class="rename-input"
+			[(ngModel)]="newItemName"
+			(keydown.enter)="confirmRename()"
+			(keydown.escape)="cancelRename()"
+			(blur)="cancelRename()"
+			#renameInput />
+		} @else {
+		<span class="file-name">{{ item.name }}</span>
+		}
+	</div>
+
+	<!-- RIGHT SIDE -->
+	<div class="file-actions">
+		@for (action of actions; track action.type) {
+		<button
+			mat-icon-button
+			class="action-btn"
+			[ngClass]="action.class"
+			(click)="action.handler()"
+			[attr.aria-label]="action.ariaLabel">
+			<mat-icon>{{ action.icon }}</mat-icon>
+		</button>
+		}
+	</div>
+</li>

@@ -1,0 +1,52 @@
+.file-container {
+	max-width: 50vw;
+	margin: 40px auto;
+	padding: 0 20px;
+}
+
+.file-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.create-folder-container {
+	display: flex;
+	justify-content: flex-end;
+	padding: 8px;
+}
+
+.action-btn {
+	width: 34px;
+	height: 34px;
+	border-radius: 6px;
+	background: transparent;
+	border: none;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	transition:
+		background-color 0.18s ease,
+		transform 0.18s ease;
+
+	&:focus {
+		outline: none;
+		box-shadow: none;
+	}
+
+	mat-icon {
+		font-size: 20px;
+		opacity: 0.7;
+		transition: opacity 0.2s ease;
+	}
+
+	&:hover {
+		background-color: #f3f4f6;
+
+		mat-icon {
+			opacity: 1;
+		}
+	}
+}

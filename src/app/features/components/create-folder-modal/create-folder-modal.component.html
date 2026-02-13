@@ -1,0 +1,26 @@
+<dialog #createNewFolderModal class="custom-dialog">
+	<div class="dialog-header">
+		<h2>MyModal</h2>
+		<button class="icon-btn" (click)="close()">
+			<mat-icon>close</mat-icon>
+		</button>
+	</div>
+
+	<div class="dialog-content">
+		<form (ngSubmit)="createFolder()" #folderForm="ngForm">
+			<div>
+				<input
+					type="text"
+					placeholder="New folder"
+					name="folderName"
+					[(ngModel)]="folderName"
+					required />
+			</div>
+			<div>
+				<button type="submit" [disabled]="!folderForm.form.valid">
+					Create
+				</button>
+			</div>
+		</form>
+	</div>
+</dialog>

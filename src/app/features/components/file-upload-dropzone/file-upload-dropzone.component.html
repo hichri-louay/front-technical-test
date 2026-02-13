@@ -1,0 +1,14 @@
+<div class="drag-area" (drop)="onDrop($event)" (dragover)="onDragOver($event)">
+	<header>
+		<span>Drag & drop files here</span> or
+		<button (click)="fileInput.click()">Select files</button> from your device
+	</header>
+
+	<input
+		#fileInput
+		type="file"
+		class="file-input"
+		hidden
+		multiple
+		(change)="onFileSelected($event)" />
+</div>

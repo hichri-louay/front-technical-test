@@ -1,0 +1,120 @@
+.file-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	padding: 14px 18px;
+	margin-bottom: 12px;
+
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
+
+	&:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+}
+
+.file-info {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.file-name {
+	font-size: 15px;
+	font-weight: 500;
+	color: #374151;
+	word-break: break-word;
+}
+
+.file-icon {
+	font-size: 22px;
+}
+
+.folder-icon {
+	color: #ffc107;
+}
+
+.document-icon {
+	color: #5c6bc0;
+	background: #eef2ff;
+	padding: 4px;
+	border-radius: 4px;
+}
+
+.file-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.action-btn {
+	width: 34px;
+	height: 34px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+
+	transition:
+		background-color 0.18s ease,
+		transform 0.15s ease;
+
+	&:focus {
+		outline: none;
+		box-shadow: none;
+	}
+
+	mat-icon {
+		font-size: 20px;
+		opacity: 0.75;
+		transition: opacity 0.2s ease;
+	}
+
+	&:hover {
+		background-color: #f3f4f6;
+		transform: scale(1.05);
+
+		mat-icon {
+			opacity: 1;
+		}
+	}
+}
+
+.download-btn mat-icon {
+	color: #2563eb;
+}
+
+.delete-btn mat-icon {
+	color: #dc2626;
+}
+
+.open-btn mat-icon {
+	color: #6b7280;
+}
+
+.rename-input {
+	font-size: 14px;
+	padding: 4px 8px;
+
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+
+	outline: none;
+	transition: border-color 0.2s ease;
+
+	&:focus {
+		border-color: #2563eb;
+	}
+}

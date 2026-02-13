@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
 	selector: 'ic-root',
-	imports: [],
-	templateUrl: './app.component.html',
-	styleUrl: './app.component.scss',
+	imports: [RouterOutlet],
+	template: `<router-outlet></router-outlet>`,
 })
 export class AppComponent {}
